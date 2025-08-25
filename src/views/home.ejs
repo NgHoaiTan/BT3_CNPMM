@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home - User CRUD</title>
+</head>
+<body>
+  <h1>Danh sách User</h1>
+  <a href="/users/new">➕ Thêm User</a>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Name</th><th>Email</th><th>Age</th><th>Actions</th>
+    </tr>
+    <% users.forEach(user => { %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.email %></td>
+        <td><%= user.age %></td>
+        <td>
+          <a href="/users/<%= user._id %>">👁 Xem</a> |
+          <a href="/users/<%= user._id %>/edit">✏️ Sửa</a> |
+          <form action="/users/<%= user._id %>?_method=DELETE" method="POST" style="display:inline;">
+            <button type="submit">🗑 Xóa</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

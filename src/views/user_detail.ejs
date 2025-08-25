@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết User</title>
+</head>
+<body>
+  <h1>Chi tiết User</h1>
+
+  <p><strong>ID:</strong> <%= user._id %></p>
+  <p><strong>Tên:</strong> <%= user.name %></p>
+  <p><strong>Email:</strong> <%= user.email %></p>
+  <p><strong>Mật khẩu:</strong> <%= user.password %></p>
+  <p><strong>Tuổi:</strong> <%= user.age %></p>
+
+  <a href="/users/<%= user._id %>/edit">Sửa user</a>
+  <br>
+  <a href="/">Quay về trang chủ</a>
+</body>
+</html>
